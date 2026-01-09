@@ -1,0 +1,67 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <div class="card">
+      <div class="card-body">
+
+        <h4 class="card-title mb-3">
+          {{ equipo?.id ? 'Editar equipo' : 'Nuevo equipo' }}
+        </h4>
+
+        <form (ngSubmit)="guardar()">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="equipo.nombre"
+              name="nombre"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Ciudad</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="equipo.ciudad"
+              name="ciudad"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Liga</label>
+            <select
+              class="form-select"
+              [(ngModel)]="equipo.ligaId"
+              name="ligaId"
+              required
+            >
+              <option value="">-- Selecciona una liga --</option>
+              <option *ngFor="let liga of ligas" [value]="liga.id">
+                {{ liga.nombre }}
+              </option>
+            </select>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">
+              Guardar
+            </button>
+
+            <a routerLink="/equipos" class="btn btn-secondary">
+              Cancelar
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+

@@ -1,0 +1,55 @@
+<div class="card">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="card-title mb-0">Entrenadores</h4>
+
+      <a routerLink="/entrenadores/nuevo" class="btn btn-primary">
+        + Nuevo entrenador
+      </a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Equipo</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let entrenador of entrenadores">
+        <td>{{ entrenador.id }}</td>
+        <td>{{ entrenador.nombre }}</td>
+        <td>{{ entrenador.edad }}</td>
+        <td>{{ entrenador.equipo?.nombre }}</td>
+        <td>
+          <a
+            class="btn btn-sm btn-info me-1"
+            [routerLink]="['/entrenadores', entrenador.id]"
+          >
+            Ver
+          </a>
+
+          <a
+            class="btn btn-sm btn-warning"
+            [routerLink]="['/entrenadores/nuevo']"
+            [queryParams]="{ id: entrenador.id }"
+          >
+            Editar
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="entrenadores.length === 0" class="alert alert-info">
+      No hay entrenadores registrados.
+    </div>
+
+  </div>
+</div>
+

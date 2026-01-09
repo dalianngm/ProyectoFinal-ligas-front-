@@ -1,0 +1,52 @@
+<div class="card">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="card-title mb-0">Competencias</h4>
+
+      <a routerLink="/competencias/nueva" class="btn btn-primary">
+        + Nueva competencia
+      </a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Liga</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let competencia of competencias">
+        <td>{{ competencia.id }}</td>
+        <td>{{ competencia.nombre }}</td>
+        <td>{{ competencia.ligaId }}</td>
+        <td>
+          <a
+            class="btn btn-sm btn-info me-1"
+            [routerLink]="['/competencias', competencia.id, 'fixture']"
+          >
+            Fixture
+          </a>
+
+          <a
+            class="btn btn-sm btn-warning"
+            [routerLink]="['/competencias/nueva']"
+            [queryParams]="{ id: competencia.id }"
+          >
+            Editar
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="competencias.length === 0" class="alert alert-info">
+      No hay competencias registradas.
+    </div>
+
+  </div>
+</div>

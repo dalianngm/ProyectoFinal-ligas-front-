@@ -1,59 +1,75 @@
-# LigasFront
+# Sistema de Gestión de Ligas Deportivas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+## Descripción General
 
-## Development server
+Este proyecto consiste en una aplicación web para la gestión de ligas deportivas, desarrollada bajo una arquitectura cliente–servidor.  
+El sistema permite administrar ligas, equipos, jugadores, entrenadores y competencias, además de mostrar estadísticas mediante tablas y gráficas.
 
-To start a local development server, run:
+La aplicación está compuesta por:
+- **Backend**: API REST desarrollada con Spring Boot.
+- **Frontend**: Aplicación web desarrollada con Angular (standalone).
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Arquitectura
 
-## Code scaffolding
+El sistema sigue una arquitectura cliente–servidor:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Backend (Spring Boot)**  
+  Encargado de la lógica de negocio, persistencia de datos y seguridad mediante JWT.
 
-```bash
-ng generate component component-name
-```
+- **Frontend (Angular)**  
+  Consume la API REST, gestiona la autenticación y muestra la información al usuario de forma visual, incluyendo gráficas.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Seguridad
 
-## Building
+El sistema implementa autenticación mediante **JSON Web Tokens (JWT)** para proteger los endpoints del backend.
 
-To build the project run:
+### Flujo de autenticación:
+1. El usuario inicia sesión con sus credenciales.
+2. El backend valida las credenciales.
+3. Se genera un token JWT.
+4. El frontend almacena el token.
+5. El token se envía en cada petición protegida mediante un interceptor.
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tecnologías Utilizadas
 
-## Running unit tests
+### Backend
+- Java
+- Spring Boot
+- Spring Security
+- JWT
+- JPA / Hibernate
+- MySQL
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Frontend
+- Angular (standalone)
+- TypeScript
+- HTML
+- CSS
+- Chart.js (gráficas)
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Funcionalidades Principales
 
-For end-to-end (e2e) testing, run:
+**Gestión de datos**
+- CRUD de ligas
+- CRUD de equipos
+- CRUD de jugadores
+- CRUD de entrenadores
+- Gestión de competencias
 
-```bash
-ng e2e
-```
+**Seguridad**
+- Login con JWT
+- Rutas protegidas
+- Interceptor de autenticación
+  
+**Estadísticas**
+- Equipos con más partidos ganados (tabla y gráfica)
+- Equipos por liga (tabla y gráfica)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

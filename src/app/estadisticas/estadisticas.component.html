@@ -1,0 +1,88 @@
+<div class="container mt-4">
+
+  <!-- TÍTULO -->
+  <div class="card mb-4">
+    <div class="card-body text-center">
+      <h3 class="card-title mb-0">Estadísticas del sistema</h3>
+    </div>
+  </div>
+
+  <!-- SELECCIÓN DE LIGA -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Equipos por liga</h5>
+
+      <div class="row align-items-end">
+        <div class="col-md-6">
+          <label class="form-label">Selecciona una liga</label>
+          <select
+            class="form-select"
+            [(ngModel)]="ligaSeleccionadaId"
+            (change)="cargarEquiposPorLiga()"
+          >
+            <option value="">-- Selecciona --</option>
+            <option *ngFor="let liga of ligas" [value]="liga.id">
+              {{ liga.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA EQUIPOS POR LIGA -->
+  <div class="card mb-4" *ngIf="equiposPorLiga.length > 0">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Resultados</h5>
+
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+          <th>Equipo</th>
+          <th>Victorias</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let equipo of equiposPorLiga">
+          <td>{{ equipo.nombre }}</td>
+          <td>{{ equipo.victorias }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MENSAJE SIN EQUIPOS -->
+  <div class="alert alert-info" *ngIf="ligaSeleccionadaId && equiposPorLiga.length === 0">
+    No hay equipos para esta liga.
+  </div>
+
+  <!-- EQUIPOS MÁS GANADORES -->
+  <div class="card mt-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Equipos con más partidos ganados</h5>
+
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+          <th>Equipo</th>
+          <th>Victorias</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let equipo of equiposMasGanadores">
+          <td>{{ equipo.nombre }}</td>
+          <td>{{ equipo.victorias }}</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="equiposMasGanadores.length === 0" class="alert alert-info">
+        No hay datos disponibles.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
